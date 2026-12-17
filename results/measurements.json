@@ -1,0 +1,254 @@
+{
+  "Daily revenue": {
+    "sql": "SELECT SUM(hours_used*rate_usd) FROM usage_record WHERE billed_on='2025-06-15'",
+    "result": "((Decimal('26206.50'),),)",
+    "baseline": {
+      "plan": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "usage_record",
+          "type": "ALL",
+          "possible_keys": null,
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": "100010",
+          "Extra": "Using where"
+        }
+      ],
+      "ms": [
+        10.752781,
+        10.838445,
+        11.706966,
+        14.534106,
+        11.176645,
+        11.001233,
+        11.643846,
+        11.586695,
+        10.970542,
+        11.085873,
+        11.110997,
+        11.055374,
+        11.203871,
+        11.072623,
+        10.728173,
+        11.186871,
+        11.136164,
+        10.9865,
+        11.257744,
+        11.116623,
+        10.752506
+      ],
+      "median_ms": 11.110997
+    },
+    "indexed": {
+      "plan": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "usage_record",
+          "type": "ref",
+          "possible_keys": "day_cost",
+          "key": "day_cost",
+          "key_len": "3",
+          "ref": "const",
+          "rows": "274",
+          "Extra": "Using index"
+        }
+      ],
+      "ms": [
+        0.131538,
+        0.180246,
+        0.178704,
+        0.17962,
+        0.136872,
+        0.122955,
+        0.160163,
+        0.149163,
+        0.134372,
+        0.119664,
+        0.123039,
+        0.116705,
+        0.117289,
+        0.117997,
+        0.117664,
+        0.115914,
+        0.114539,
+        0.115581,
+        0.119914,
+        0.131122,
+        0.117289
+      ],
+      "median_ms": 0.122955
+    }
+  },
+  "Site revenue": {
+    "sql": "SELECT SUM(hours_used*rate_usd) FROM usage_record WHERE site_id=2 AND billed_on BETWEEN '2025-06-01' AND '2025-06-07'",
+    "result": "((Decimal('60023.50'),),)",
+    "baseline": {
+      "plan": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "usage_record",
+          "type": "ALL",
+          "possible_keys": "site_id",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": "100010",
+          "Extra": "Using where"
+        }
+      ],
+      "ms": [
+        11.899979,
+        12.166682,
+        12.111516,
+        12.118766,
+        11.970978,
+        12.210722,
+        12.33497,
+        11.858397,
+        11.655735,
+        12.038934,
+        11.979144,
+        11.986519,
+        12.012519,
+        12.086766,
+        11.91877,
+        11.829398,
+        11.922312,
+        12.070642,
+        11.867814,
+        11.749441,
+        12.092725
+      ],
+      "median_ms": 11.986519
+    },
+    "indexed": {
+      "plan": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "usage_record",
+          "type": "range",
+          "possible_keys": "day_cost,site_cost",
+          "key": "site_cost",
+          "key_len": "7",
+          "ref": null,
+          "rows": "639",
+          "Extra": "Using where; Using index"
+        }
+      ],
+      "ms": [
+        0.247452,
+        0.236245,
+        0.240411,
+        0.229703,
+        0.228203,
+        0.226787,
+        0.229787,
+        0.228494,
+        0.228495,
+        0.231662,
+        0.225661,
+        0.229495,
+        0.225744,
+        0.276577,
+        0.294743,
+        0.268327,
+        0.242245,
+        0.30091,
+        0.263619,
+        0.238578,
+        0.224162
+      ],
+      "median_ms": 0.231662
+    }
+  },
+  "Customer hours": {
+    "sql": "SELECT SUM(hours_used) FROM usage_record WHERE customer_id=42 AND billed_on BETWEEN '2025-01-01' AND '2025-03-31'",
+    "result": "((Decimal('250'),),)",
+    "baseline": {
+      "plan": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "usage_record",
+          "type": "ref",
+          "possible_keys": "customer_id",
+          "key": "customer_id",
+          "key_len": "4",
+          "ref": "const",
+          "rows": "100",
+          "Extra": "Using where"
+        }
+      ],
+      "ms": [
+        0.215162,
+        0.246161,
+        0.220245,
+        0.209245,
+        0.203246,
+        0.224411,
+        0.206912,
+        0.209454,
+        0.201204,
+        0.20712,
+        0.165205,
+        0.20262,
+        0.198121,
+        0.196912,
+        0.196204,
+        0.196371,
+        0.197204,
+        0.196037,
+        0.195204,
+        0.196787,
+        0.207162
+      ],
+      "median_ms": 0.20262
+    },
+    "indexed": {
+      "plan": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "usage_record",
+          "type": "range",
+          "possible_keys": "day_cost,client_hours",
+          "key": "client_hours",
+          "key_len": "7",
+          "ref": null,
+          "rows": "25",
+          "Extra": "Using where; Using index"
+        }
+      ],
+      "ms": [
+        0.085998,
+        0.085206,
+        0.085207,
+        0.114123,
+        0.087956,
+        0.074873,
+        0.073165,
+        0.082873,
+        0.075623,
+        0.074582,
+        0.070957,
+        0.071915,
+        0.070373,
+        0.069457,
+        0.069123,
+        0.070249,
+        0.092832,
+        0.074749,
+        0.068749,
+        0.071665,
+        0.070124
+      ],
+      "median_ms": 0.074582
+    }
+  }
+}
